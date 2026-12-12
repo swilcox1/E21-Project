@@ -11,6 +11,7 @@ Original file is located at
 #(count of 1,2,...i)+1
 
 import numpy as np
+import matplotlib.pyplot as plt
 
 r_in = 0.00079375
 r_out = 0.0015875
@@ -95,12 +96,29 @@ b[-1, 0] = ambient * conv_factor
 
 
 steps = 1000000
+Ts=np.zeros((steps,col))
+the_shape=np.shape(Ts[1,:])
 
-for _ in range(steps):
+for i in range(steps):
   sigma_cond = 1 / (base_resistivity_cond*(1 + (temp_coeff_resist_ins*(T[0,0]-ref_temp))))
   joule_heating = (I**2)*(1/(sigma_cond*np.pi*(r_in**2)))
   b[0, 0] = (joule_heating * dt) / (density_cond * specific_heat_cond*np.pi * (r_in**2))
   T = T + (A @ T) + b
+  Ts[i,:]=np.reshape(T,the_shape)
 
 print("Final Core Temp (C):", T[0, 0])
 print("Final Outer Temp (C):", T[-1, 0])
+
+t=dt*np.arange(0,steps)
+rs=dr*np.linspace(r_in*1000,r_out*1000,col)
+
+plt.figure(1)
+plt.plot(t,Ts[:,-1])
+plt.xlabel("Time (s)")
+plt.ylabel("Temperature ($^{\circ}$C)")
+
+plt.figure(2)
+plt.plot(rs,Ts[-1,:])
+plt.xlabel("Radius (mm)")
+plt.ylabel("Final Temperature ($^{\circ}$C)")
+plt.show()
