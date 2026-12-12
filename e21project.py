@@ -12,25 +12,25 @@ Original file is located at
 
 import numpy as np
 
-r_in = 0.00079375
-r_out = 0.0015875
+r_in=1.382/1000 #m
+r_out=2/1000 #
 dr = (r_out - r_in) /10
 dt = 0.0002
-rho_ins = 1
-k_ins = 16.5 #Wm/k
-k_cond = 26.4 #W/mk
-density_cond = 6440 #kg/m^3
-specific_heat_cond = 296 #J/(kg*K)
-specific_heat_ins = 1600 #J/(kg*k)
-base_resistivity_cond = 2.94 * (10**-7) #ohms*m
-temp_coeff_resist_ins = 4*(10**-3)
-ref_temp = 23 #Celsius
-ambient = 23
-h=12
-h_ins = 12
-L = 1
-I = 5
-density_ins = 1500 #kg/m^3
+density_ins = 1.4*1000 #g/cm^3 -> kg/m^3
+k_ins = .21 #W/Km
+k_cond = 386 #W/Km
+density_cond = 8960 #kg/m^3
+specific_heat_cond = 3.4*10**6*density_cond #J/(m^3*K)->J/(kg*K)
+specific_heat_ins = 2.245*10**6*density_ins #J/(m^3*K)->J/(kg*K)
+base_resistivity_cond = 1.86*10**(-8) #ohms*m
+temp_coeff_resist_ins = 3.93*(10**-3)
+ref_temp = 20 #Celsius
+ambient = 25 # Celsius
+v_air=.1 # m/s
+h=1.16*(10.45 - v + 10*v**.5)  
+h_ins = 1.16*(10.45 - v + 10*v**.5)  
+L = 1 # m
+I = 70 # A
 #We are just going to let L be 1
 alpha_ins = k_ins / (density_ins*specific_heat_ins)
 
